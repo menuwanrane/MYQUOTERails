@@ -1,0 +1,23 @@
+<h1>Welcome to My Quotes</h1>
+<p>If you have the ingredients, we have the quotes!</p>
+
+<h3>Recently Added Quotes</h3>
+<hr />
+
+<% @quotes.each do |quote| %>
+  <div class="card bg-body-tertiary mb-3">
+    <div class="card-body">
+      <p class="card-text"><%= quote.quote_text %></p>
+
+      <p class="card-text">
+        <strong>Category:</strong>
+        <%= quote.categories.map(&:category_name).join(', ').presence || "No category assigned" %><br>
+        <strong>Added by:</strong> <%= quote.user.fname %> <%= quote.user.lname %>
+      </p>
+
+      <p class="card-text">
+        <%= link_to "Read full quote", quote_path(quote), class: "btn btn-primary btn-sm" %>
+      </p>
+    </div>
+  </div>
+<% end %>

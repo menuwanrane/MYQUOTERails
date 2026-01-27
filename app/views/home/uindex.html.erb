@@ -1,0 +1,12 @@
+<div class="container mt-4">
+  <% if notice.present? %>
+    <p class="text-success fw-semibold"><%= notice %></p>
+  <% end %>
+
+  <div class="card shadow-sm border-0 p-4 text-center">
+    <h4 class="fw-bold text-primary mb-2">Hello <%= session[:fname] %>!</h4>
+    <h5 class="text-dark mb-3">Standard User Landing Page</h5>
+    <p class="text-muted">Your personalized updates and alerts will appear here.</p>
+    <%= link_to "Edit your account details", edit_user_path(session[:user_id]), class: "btn btn-outline-primary mt-3" %>
+  </div>
+</div>

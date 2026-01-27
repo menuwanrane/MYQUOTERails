@@ -1,0 +1,63 @@
+<div id="<%= dom_id quote %>">
+  <!-- Quote -->
+  <p>
+    <strong>Quote:</strong>
+    <%= quote.quote_text %>
+  </p>
+
+  <!-- Category -->
+  <p>
+    <strong>Category:</strong>
+    <%= quote.categories.map(&:category_name).join(", ") %>
+  </p>
+
+  <!-- Added by (User) -->
+  <p>
+    <strong>Added by:</strong>
+    <%= quote.user&.fname %> <%= quote.user&.lname %>
+  </p>
+
+  <!-- Philosopher -->
+  <p>
+    <strong>Philosopher:</strong>
+    <%= quote.philosopher&.fname %>
+  </p>
+
+  <!-- Philosopher Birthyear -->
+  <p>
+    <strong>Philosopher Birthyear:</strong>
+    <%= quote.philosopher&.b_year %>
+  </p>
+
+  <!-- Philosopher Deathyear -->
+  <p>
+    <strong>Philosopher Deathyear:</strong>
+    <%= quote.philosopher&.d_year %>
+  </p>
+
+  <!-- Philosopher Short Biography -->
+  <p>
+    <strong>Philosopher Short Biography:</strong>
+    <%= quote.philosopher&.sh_biography %>
+  </p>
+
+  <!-- Publication year -->
+  <p>
+    <strong>Publication year:</strong>
+    <%= quote.year_publication %>
+  </p>
+
+  <!-- Comment -->
+  <p>
+    <strong>Comment:</strong>
+    <%= quote.comment %>
+  </p>
+
+  <!-- Only visible to admin or the user who created the quote -->
+  <% if current_user == quote.user %>
+    <p>
+      <strong>Is public:</strong>
+      <%= quote.is_public %>
+    </p>
+  <% end %>
+</div>

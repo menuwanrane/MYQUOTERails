@@ -1,0 +1,12 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @category %>
+
+<div>
+  <% if current_user.present? && is_administrator? %>
+    <%= link_to "Edit this category", edit_category_path(@category) %> |
+    <%= button_to "Destroy this category", @category, method: :delete, data: { confirm: "Are you sure?" } %> |
+  <% end %>
+  
+  <%= link_to "Back to categories", categories_path %>
+</div>

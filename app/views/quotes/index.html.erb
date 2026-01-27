@@ -1,0 +1,19 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Quotes" %>
+
+<h1>Quotes</h1>
+<hr>
+
+<div id="quotes">
+  <% @quotes.each do |quote| %>
+    <%= render quote %>
+
+    <div class="mb-3 d-flex gap-2">
+      <%= link_to "Read full quote", quote_path(quote), class: "btn btn-primary btn-sm" %>
+      <%= link_to "New quote", new_quote_path, class: "btn btn-primary btn-sm" %>
+    </div>
+
+    <hr>
+  <% end %>
+</div>

@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  fname: MyString
+  lname: MyString
+  sh_biography: MyText
+  b_year: 2025-09-14
+  d_year: 2025-09-14
+
+two:
+  fname: MyString
+  lname: MyString
+  sh_biography: MyText
+  b_year: 2025-09-14
+  d_year: 2025-09-14
